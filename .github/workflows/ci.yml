@@ -155,7 +155,7 @@ jobs:
 
   dependency-audit:
     name: Dependency vulnerability audit
-    runs-on: macos-26
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -164,10 +164,18 @@ jobs:
         run: |
           echo "::warning title=Scoped upstream advisories::Pillow ImageMath and Transformers serve are unused. See requirements/audit-scope.md."
           uvx pip-audit -r requirements/mlx.lock --disable-pip --no-deps --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-145808
-      - name: Export and audit locked backend dependencies
+      - name: Audit every locked backend registry dependency
         working-directory: backend
         run: |
-          uv export --frozen --all-extras --no-emit-project --no-emit-package ltx-core --no-emit-package ltx-pipelines -o backend-audit.txt
+          uv export --frozen --all-extras --no-emit-project --no-emit-package ltx-core --no-emit-package ltx-pipelines -o backend-audit-with-markers.txt
+          # Audit every platform's locked registry versions without installing
+          # native ML packages or filtering them by the Linux runner's markers.
+          python - <<'PYLOCK'
+          import pathlib, tomllib
+          lock = tomllib.loads(pathlib.Path("uv.lock").read_text())
+          requirements = sorted({f"{p['name']}=={p['version']}" for p in lock["package"] if "registry" in p.get("source", {})})
+          pathlib.Path("backend-audit.txt").write_text("\n".join(requirements) + "\n")
+          PYLOCK
           uvx pip-audit -r backend-audit.txt --disable-pip --no-deps --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-145808
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4

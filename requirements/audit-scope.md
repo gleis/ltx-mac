@@ -1,7 +1,9 @@
 # Scoped dependency audit warnings
 
 The owner authorized these two advisory IDs as warnings. CI continues to fail
-for other findings.
+for other findings. The audit runs on Linux without installing native packages.
+MLX requirements are fully pinned without platform markers; the backend audit
+includes every registry package/version from uv.lock, including other platforms.
 
 - CVE-2026-137940 affects Pillow ImageMath integer divide/modulo on signed
   mode-I pixels. LTX uses image loading, orientation, conversion and resizing,
