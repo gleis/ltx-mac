@@ -131,8 +131,8 @@ importers:
         specifier: ^4.0.9
         version: 4.0.9
       '@types/node':
-        specifier: ^22.20.5
-        version: 22.20.5
+        specifier: ^26.6.12
+        version: 26.6.12
       '@types/react':
         specifier: ^18.3.31
         version: 18.3.31
@@ -144,7 +144,7 @@ importers:
         version: 1.2.10
       '@vitejs/plugin-react':
         specifier: ^4.7.0
-        version: 4.7.0(supports-color@10.2.2)(vite@7.3.8(@types/node@22.20.5)(jiti@1.21.7)(sass@1.102.0))
+        version: 4.7.0(supports-color@10.2.2)(vite@7.3.8(@types/node@26.6.12)(jiti@1.21.7)(sass@1.102.0))
       autoprefixer:
         specifier: ^10.6.2
         version: 10.6.2(postcss@8.5.32)
@@ -192,7 +192,7 @@ importers:
         version: 8.68.0(eslint@10.9.1(jiti@1.21.7)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.9.3)
       vite:
         specifier: ^7.3.8
-        version: 7.3.8(@types/node@22.20.5)(jiti@1.21.7)(sass@1.102.0)
+        version: 7.3.8(@types/node@26.6.12)(jiti@1.21.7)(sass@1.102.0)
       vite-plugin-electron:
         specifier: ^0.29.1
         version: 0.29.1(vite-plugin-electron-renderer@0.14.7)
@@ -201,7 +201,7 @@ importers:
         version: 0.14.7
       vite-plugin-svgr:
         specifier: ^4.5.0
-        version: 4.5.0(rollup@4.67.5)(supports-color@10.2.2)(typescript@5.9.3)(vite@7.3.8(@types/node@22.20.5)(jiti@1.21.7)(sass@1.102.0))
+        version: 4.5.0(rollup@4.67.5)(supports-color@10.2.2)(typescript@5.9.3)(vite@7.3.8(@types/node@26.6.12)(jiti@1.21.7)(sass@1.102.0))
 
 packages:
 
@@ -1593,11 +1593,11 @@ packages:
   '@types/ms@2.1.0':
     resolution: {integrity: sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==}
 
-  '@types/node@22.20.5':
-    resolution: {integrity: sha512-U2+DNr+wSjpsTS/wZGYHq7GcwfuSmKiKvoPvK22zwTlRhU91yOniN4qRR5KhIjvif7ysw/dz/hKmfDH0Ris4aA==}
-
   '@types/node@24.19.2':
     resolution: {integrity: sha512-93d49wCWJkCyN87MxLpNN6KXPCwFw7bVUg79mGUV1OS40JGWwVCr8n61DXCSqz7CV6/VfPkb7xec7uP2M+QHWQ==}
+
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/prop-types@15.7.15':
     resolution: {integrity: sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw==}
@@ -3603,11 +3603,11 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
-  undici-types@6.21.0:
-    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
-
   undici-types@7.24.6:
     resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
+
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
   undici@7.30.2:
     resolution: {integrity: sha512-mLyPQnHwUxaM/rideoK/+KL8DaAJLRl4aBCfmX444aCSLnIaomqPLtNRe2jdCYcsk5wZzXrDIQC8ZeYNRAYyIA==}
@@ -5060,7 +5060,7 @@ snapshots:
     dependencies:
       '@types/http-cache-semantics': 4.2.0
       '@types/keyv': 3.1.4
-      '@types/node': 22.20.5
+      '@types/node': 24.19.2
       '@types/responselike': 1.0.3
 
   '@types/debug@4.1.12':
@@ -5079,7 +5079,7 @@ snapshots:
 
   '@types/fs-extra@9.0.13':
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 24.19.2
 
   '@types/hast@3.0.5':
     dependencies:
@@ -5093,7 +5093,7 @@ snapshots:
 
   '@types/keyv@3.1.4':
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 24.19.2
 
   '@types/mdast@4.0.4':
     dependencies:
@@ -5101,13 +5101,13 @@ snapshots:
 
   '@types/ms@2.1.0': {}
 
-  '@types/node@22.20.5':
-    dependencies:
-      undici-types: 6.21.0
-
   '@types/node@24.19.2':
     dependencies:
       undici-types: 7.24.6
+
+  '@types/node@26.6.12':
+    dependencies:
+      undici-types: 8.9.0
 
   '@types/prop-types@15.7.15': {}
 
@@ -5131,7 +5131,7 @@ snapshots:
 
   '@types/responselike@1.0.3':
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 24.19.2
 
   '@types/unist@2.0.11': {}
 
@@ -5230,7 +5230,7 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vitejs/plugin-react@4.7.0(supports-color@10.2.2)(vite@7.3.8(@types/node@22.20.5)(jiti@1.21.7)(sass@1.102.0))':
+  '@vitejs/plugin-react@4.7.0(supports-color@10.2.2)(vite@7.3.8(@types/node@26.6.12)(jiti@1.21.7)(sass@1.102.0))':
     dependencies:
       '@babel/core': 7.29.13(supports-color@10.2.2)
       '@babel/plugin-transform-react-jsx-self': 7.29.7(@babel/core@7.29.13(supports-color@10.2.2))
@@ -5238,7 +5238,7 @@ snapshots:
       '@rolldown/pluginutils': 1.0.0-beta.27
       '@types/babel__core': 7.20.5
       react-refresh: 0.17.0
-      vite: 7.3.8(@types/node@22.20.5)(jiti@1.21.7)(sass@1.102.0)
+      vite: 7.3.8(@types/node@26.6.12)(jiti@1.21.7)(sass@1.102.0)
     transitivePeerDependencies:
       - supports-color
 
@@ -7535,9 +7535,9 @@ snapshots:
 
   typescript@5.9.3: {}
 
-  undici-types@6.21.0: {}
-
   undici-types@7.24.6: {}
+
+  undici-types@8.9.0: {}
 
   undici@7.30.2:
     optional: true
@@ -7640,18 +7640,18 @@ snapshots:
     optionalDependencies:
       vite-plugin-electron-renderer: 0.14.7
 
-  vite-plugin-svgr@4.5.0(rollup@4.67.5)(supports-color@10.2.2)(typescript@5.9.3)(vite@7.3.8(@types/node@22.20.5)(jiti@1.21.7)(sass@1.102.0)):
+  vite-plugin-svgr@4.5.0(rollup@4.67.5)(supports-color@10.2.2)(typescript@5.9.3)(vite@7.3.8(@types/node@26.6.12)(jiti@1.21.7)(sass@1.102.0)):
     dependencies:
       '@rollup/pluginutils': 5.4.0(rollup@4.67.5)
       '@svgr/core': 8.1.0(supports-color@10.2.2)(typescript@5.9.3)
       '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@10.2.2)(typescript@5.9.3))(supports-color@10.2.2)
-      vite: 7.3.8(@types/node@22.20.5)(jiti@1.21.7)(sass@1.102.0)
+      vite: 7.3.8(@types/node@26.6.12)(jiti@1.21.7)(sass@1.102.0)
     transitivePeerDependencies:
       - rollup
       - supports-color
       - typescript
 
-  vite@7.3.8(@types/node@22.20.5)(jiti@1.21.7)(sass@1.102.0):
+  vite@7.3.8(@types/node@26.6.12)(jiti@1.21.7)(sass@1.102.0):
     dependencies:
       esbuild: 0.28.2
       fdir: 6.5.0(picomatch@4.0.7)
@@ -7660,7 +7660,7 @@ snapshots:
       rollup: 4.67.5
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 22.20.5
+      '@types/node': 26.6.12
       fsevents: 2.3.3
       jiti: 1.21.7
       sass: 1.102.0
