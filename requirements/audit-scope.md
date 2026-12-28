@@ -1,0 +1,20 @@
+# Scoped dependency audit warnings
+
+The owner authorized these two advisory IDs as warnings. CI continues to fail
+for other findings.
+
+- CVE-2026-137940 affects Pillow ImageMath integer divide/modulo on signed
+  mode-I pixels. LTX uses image loading, orientation, conversion and resizing,
+  and does not call ImageMath. Pillow 13.1.0 is identified as the fix and is
+  awaiting release. Remove this exception when that release is usable or before
+  introducing ImageMath expressions.
+  [Pillow advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9)
+- CVE-2026-145808 affects the optional Transformers serve command's model-loading
+  and transcription endpoints. LTX runs its own FastAPI application and local
+  model pipelines and does not launch Transformers serve. The backend pins
+  Transformers below 5.15 because newer Gemma attention dimensions break the
+  current pipeline. The MLX graph also pins Hugging Face Hub below 2, while the
+  patched Transformers release requires Hub 2.4. Remove the exception when those
+  compatibility constraints can be upgraded or before introducing Transformers
+  serve.
+  [Transformers advisory](https://github.com/advisories/GHSA-p9cj-vqc4-6qf6)

@@ -161,12 +161,14 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv python install 3.13.18
       - name: Audit locked MLX dependencies
-        run: uvx pip-audit -r requirements/mlx.lock --disable-pip --no-deps
+        run: |
+          echo "::warning title=Scoped upstream advisories::Pillow ImageMath and Transformers serve are unused. See requirements/audit-scope.md."
+          uvx pip-audit -r requirements/mlx.lock --disable-pip --no-deps --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-145808
       - name: Export and audit locked backend dependencies
         working-directory: backend
         run: |
           uv export --frozen --all-extras --no-emit-project --no-emit-package ltx-core --no-emit-package ltx-pipelines -o backend-audit.txt
-          uvx pip-audit -r backend-audit.txt --disable-pip --no-deps
+          uvx pip-audit -r backend-audit.txt --disable-pip --no-deps --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-145808
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:

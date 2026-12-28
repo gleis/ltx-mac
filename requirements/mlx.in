@@ -13,6 +13,6 @@ tqdm>=4.66.0
 rich>=13.0.0
 pyyaml>=6.0
 hf-transfer>=0.1.6
-filelock>=4.2.1
+filelock>=4.3.0
 # Build backend is installed from this hash lock too.
 hatchling
