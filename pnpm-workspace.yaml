@@ -37,3 +37,4 @@ overrides:
   http-cache-semantics: "^4.3.0"
   domutils: "^4.1.0"
   "postcss-selector-parser@<7": "6.1.6"
+  node-gyp: "^13.0.0"
