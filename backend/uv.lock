@@ -1385,7 +1385,7 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "av", specifier = ">=16.1.0,<20" },
+    { name = "av", specifier = ">=19.1.0,<20" },
     { name = "debugpy", marker = "extra == 'dev'", specifier = ">=1.8" },
     { name = "diffusers", specifier = ">=0.39.0" },
     { name = "fastapi", specifier = ">=0.141.1" },

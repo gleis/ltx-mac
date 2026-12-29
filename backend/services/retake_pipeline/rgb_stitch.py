@@ -85,15 +85,16 @@ def _decode_span(path: str, start_frame: int, end_frame: int) -> Iterator[np.nda
         return
     with av.open(path) as container:
         stream = container.streams.video[0]
-        rate = stream.average_rate
-        time_base = stream.time_base
+        stream_rate = stream.average_rate
+        rate = Fraction(stream_rate.numerator, stream_rate.denominator)
+        stream_time_base = stream.time_base
+        time_base = Fraction(stream_time_base.numerator, stream_time_base.denominator)
         origin = 0 if stream.start_time is None else int(stream.start_time)
         index = 0
         first = None
         if (
             start_frame >= _SEEK_MIN_START_FRAME
             and rate
-            and time_base is not None
         ):
             target_pts = origin + int(Fraction(start_frame) / Fraction(rate) / time_base)
             try:
@@ -205,9 +206,9 @@ def write_rgb_video(
     rate = exact_rate(fps)
     with av.open(str(dest), mode="w") as container:
         stream = container.add_stream("libx264", rate=rate)  # type: ignore[reportUnknownMemberType]
-        stream.width = width
-        stream.height = height
-        stream.pix_fmt = "yuv420p"
+        stream.codec_context.width = width
+        stream.codec_context.height = height
+        stream.codec_context.pix_fmt = "yuv420p"
         # yuv420p is limited-range. Tagging these full-range RGB frames as
         # JPEG/full makes the decoder skip the limited-to-full expand, so black
         # comes back as 16. Limited (MPEG) is the tag that round-trips.
