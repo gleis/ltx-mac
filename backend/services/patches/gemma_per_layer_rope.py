@@ -2,6 +2,7 @@
 
 Remove once ltx-core populates rotary buffers using per_layer_config itself.
 Gemma 3 and older Transformers configs retain upstream's existing path.
+Dense Gemma 4 vision models also moved their axial initializer onto the module.
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from ltx_core.text_encoders.gemma.encoders import encoder_configurator
 from transformers.modeling_rope_utils import ROPE_INIT_FUNCTIONS
 
 _original_populate = encoder_configurator._populate_rotary_v5
+_original_dense = encoder_configurator._create_and_populate_gemma4_dense
 
 
 def _populate_rotary(l_model: Any, config: Any) -> None:
@@ -41,5 +43,25 @@ def _populate_rotary(l_model: Any, config: Any) -> None:
         setattr(rotary, f"{layer_type}_attention_scaling", scaling)
 
 
+def _populate_dense(module: Any) -> Any:
+    model = module.model
+    vision_tower = model.model.vision_tower
+    if vision_tower is None:
+        return encoder_configurator._populate_language_model_buffers(module)
+    rotary = vision_tower.encoder.rotary_emb
+    if rotary.rope_type != "axial":
+        return _original_dense(module)
+    encoder_configurator._populate_language_model_buffers(module)
+    # Axial RoPE is model-specific in Transformers 5.27, rather than an entry
+    # in the shared registry used by the pinned ltx-core configurator.
+    with torch.device("cpu"):
+        inv_freq, scaling = rotary.compute_axial_rope_parameters(rotary.config)
+    rotary.register_buffer("inv_freq", inv_freq, persistent=False)
+    rotary.register_buffer("original_inv_freq", inv_freq.clone(), persistent=False)
+    rotary.attention_scaling = scaling
+    return module
+
+
 def install() -> None:
     encoder_configurator._populate_rotary_v5 = _populate_rotary
+    encoder_configurator._create_and_populate_gemma4_dense = _populate_dense
