@@ -39,9 +39,9 @@ dependencies = [
     "imageio-ffmpeg>=0.6.0",
     "peft>=0.13.2",
     "protobuf>=3.20.0",
-    # ltx-core 1.2 / Gemma 4 need transformers 5.8+; 5.15 makes Gemma 4
-    # attention dims per-layer (AmbiguousGlobalPerLayerAttributeError).
-    "transformers>=5.14.1,<5.28",
+    # Gemma 4 uses per-layer attention dimensions in Transformers 5.15+.
+    # services.patches.gemma_per_layer_rope adapts ltx-core buffer population.
+    "transformers>=5.27.1,<5.28",
     "sentencepiece>=0.1.99",
     "sageattention>=1.0.0; sys_platform == 'linux'",
     # Optional CUDA accelerators must be rebuilt for the patched Torch ABI.
@@ -64,6 +64,9 @@ dependencies = [
 ltx-core = { git = "https://github.com/Lightricks/LTX-2.git", subdirectory = "packages/ltx-core", rev = "2d6e71c88be37b55a2dd698c2dff447edfbe5898" }
 ltx-pipelines = { git = "https://github.com/Lightricks/LTX-2.git", subdirectory = "packages/ltx-pipelines", rev = "2d6e71c88be37b55a2dd698c2dff447edfbe5898" }
 
+# The pinned ltx-core metadata predates Transformers per-layer configs. The
+# installed gemma_per_layer_rope adapter restores buffers with the resolved
+# layer dimensions, allowing the patched Transformers release below.
 [[tool.uv.dependency-metadata]]
 name = "ltx-core"
 version = "1.4.1"
@@ -75,7 +78,7 @@ requires-dist = [
     "numpy",
     "colour-science",
     "av",
-    "transformers>=5.8.0,<5.15",
+    "transformers>=5.8.0,<5.28",
     "safetensors",
     "accelerate",
     "scipy>=1.14",
