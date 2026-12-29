@@ -4,7 +4,7 @@ import logging
 import mimetypes
 from collections.abc import Iterator
 from dataclasses import dataclass
-from fractions import Fraction
+from numbers import Rational
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal, assert_never, cast
 
@@ -97,7 +97,7 @@ def _as_float(value: object) -> float:
         raise TypeError(f"expected float, got {type(value)!r}")
     if isinstance(value, (int, float)):
         return float(value)
-    if isinstance(value, Fraction):
+    if isinstance(value, Rational):
         return float(value)
     raise TypeError(f"expected float, got {type(value)!r}")
 
@@ -382,9 +382,8 @@ def first_audio_codec(path: Path) -> str | None:
     """Codec name of the first audio stream, or None when the file has no audio."""
     try:
         with av.open(str(path)) as container:
-            for stream in container.streams:
-                if stream.type == "audio":
-                    return stream.codec_context.name
+            for stream in container.streams.audio:
+                return stream.codec_context.name
     except FFmpegError as exc:
         logger.warning("unreadable media file %s: %s", path, exc)
         raise MediaError("UNREADABLE_MEDIA", "unreadable media file") from exc
@@ -417,7 +416,7 @@ def sample_gray_frames(
     try:
         stream = container.streams.video[0]
         time_base = stream.time_base
-        if start > 0 and time_base is not None:
+        if start > 0:
             try:
                 container.seek(int(start / time_base), stream=stream)
             except FFmpegError:
@@ -450,7 +449,7 @@ def sample_rgb_mean_std(
     with av.open(path) as container:
         stream = container.streams.video[0]
         time_base = stream.time_base
-        if start > 0 and time_base is not None:
+        if start > 0:
             try:
                 container.seek(int(start / time_base), stream=stream)
             except FFmpegError:
