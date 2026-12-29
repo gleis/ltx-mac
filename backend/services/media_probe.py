@@ -4,7 +4,7 @@ import logging
 import mimetypes
 from collections.abc import Iterator
 from dataclasses import dataclass
-from fractions import Fraction
+from numbers import Rational
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal, assert_never, cast
 
@@ -97,7 +97,7 @@ def _as_float(value: object) -> float:
         raise TypeError(f"expected float, got {type(value)!r}")
     if isinstance(value, (int, float)):
         return float(value)
-    if isinstance(value, Fraction):
+    if isinstance(value, Rational):
         return float(value)
     raise TypeError(f"expected float, got {type(value)!r}")
 
