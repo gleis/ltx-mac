@@ -76,6 +76,8 @@ import services.patches.diffvae_decode_vram as _diffvae_decode_vram  # pyright: 
 del _diffvae_decode_vram
 import services.patches.natten_libnatten_gate as _natten_libnatten_gate  # pyright: ignore[reportUnusedImport]  # Remove once ltx-core natten_available checks HAS_LIBNATTEN
 del _natten_libnatten_gate
+import services.patches.gemma_per_layer_rope as _gemma_per_layer_rope  # Remove once ltx-core uses per-layer Gemma rotary configs.
+_gemma_per_layer_rope.install()
 import services.patches.diffusion_interrupt as _diffusion_interrupt  # pyright: ignore[reportUnusedImport]  # Remove once ltx-pipelines denoiser/loop accepts an interrupt callback
 del _diffusion_interrupt
 
